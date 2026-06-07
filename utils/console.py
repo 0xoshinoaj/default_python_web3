@@ -14,15 +14,16 @@ def color_text(text: str, color: str) -> str:
 
 
 def print_success(text: str) -> None:
-    print(color_text(text, COLOR_GREEN))
+    print(color_text(f"✅ {text}", COLOR_GREEN))
 
 
 def print_warn(text: str) -> None:
-    print(color_text(text, COLOR_YELLOW))
+    print(color_text(f"⚠️ {text}", COLOR_YELLOW))
 
 
 def print_error(text: str, to_stderr: bool = False) -> None:
+    message = color_text(f"❌ {text}", COLOR_RED)
     if to_stderr:
-        print(color_text(text, COLOR_RED), file=sys.stderr)
+        print(message, file=sys.stderr)
         return
-    print(color_text(text, COLOR_RED))
+    print(message)
